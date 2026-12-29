@@ -1,0 +1,15 @@
+# Berkas: uploads/.htaccess
+# Fungsi: Mengamankan direktori unggahan logo agar hanya menyajikan gambar statis tanpa eksekusi skrip.
+
+# Nonaktifkan daftar isi direktori
+Options -Indexes
+
+# Blokir eksekusi atau akses berkas skrip, HTML, maupun SVG yang berpotensi berbahaya
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|sh|exe|bat|cmd|html|htm|svg|js|xml)$">
+    Require all denied
+</FilesMatch>
+
+# Cegah peramban menebak tipe MIME selain yang dideklarasikan server
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

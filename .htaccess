@@ -1,0 +1,13 @@
+# Berkas: .htaccess
+# Fungsi: Aturan keamanan server web Apache pada direktori akar aplikasi Iuran Warga v1.
+
+# Nonaktifkan penampilan daftar isi direktori (directory listing)
+Options -Indexes
+
+# Blokir akses HTTP langsung ke berkas sensitif, konfigurasi, skema SQL, dan berkas internal
+<FilesMatch "(^(\.|koneksi\.php$|navbar\.php$|database\.sql$)|\.(sql|md|xlsx|ps1|log|bak|env|ini)$)">
+    Require all denied
+</FilesMatch>
+
+# Blokir akses HTTP langsung ke direktori modul internal dan dokumentasi
+RedirectMatch 403 ^.*/(includes|conductor|docs)(/.*)?$

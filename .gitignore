@@ -1,0 +1,26 @@
+# File lingkungan, kredensial, dan log
+.env
+.env.*
+*.log
+*.bak
+
+# File data pribadi, spreadsheet lokal, hasil ekspor, dan skrip sementara
+Buku iuran.xlsx
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.ps1
+$PROFILE.ps1
+
+# Unggahan logo lokal (pertahankan hanya proteksi .htaccess)
+uploads/*
+!uploads/.htaccess
+
+# Catatan perencanaan internal dan file sistem OS/IDE
+conductor/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
